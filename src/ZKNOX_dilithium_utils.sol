@@ -450,6 +450,6 @@ function slice(bytes memory data, uint256 start, uint256 len) pure returns (byte
     assembly {
         let src := add(add(data, 32), start)
         let dst := add(b, 32)
-        mcopy(dst, src, len)
+        for { let i := 0 } lt(i, len) { i := add(i, 32) } { mstore(add(dst, i), mload(add(src, i))) }
     }
 }
